@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:provider_flutter_task_app/providers/dialog_provider.dart';
+import 'package:provider_flutter_task_app/providers/task_provider.dart';
+import 'package:provider_flutter_task_app/screens/home_screen.dart';
+
+void main() {
+  runApp(const MainApp());
+}
+
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) {
+          return DialogProvider();
+        },),
+
+        ChangeNotifierProvider(create: (context) {
+          return TaskProvider();
+        },)
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: HomeScreen(),
+      ),
+    );
+  }
+}
